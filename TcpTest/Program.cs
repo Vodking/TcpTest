@@ -11,7 +11,7 @@ namespace TcpTest
             {
                 Console.WriteLine("Ошибка: не переданы аргументы.");
                 Console.WriteLine("Пример запуска сервера: server");
-                Console.WriteLine("Пример запуска клиента: client2 26.12.249.200 5000 Alex");
+                Console.WriteLine("Пример запуска клиента чата: chat-client 26.12.249.200 5000 Alex");
                 return;
             }
 
@@ -24,6 +24,7 @@ namespace TcpTest
                 case "client":
                     if (args.Length < 2 || string.IsNullOrWhiteSpace(args[1]))
                     {
+                        Console.WriteLine("Ошибка: укажите host");
                         return;
                     }
 
@@ -31,10 +32,10 @@ namespace TcpTest
                     await Client(host);
                     break;
 
-                case "client2":
+                case "chat-client":
                     if (args.Length < 3)
                     {
-                        Console.WriteLine("Ошибка: укажите host и port. Пример: client2 26.12.249.200 5000 Alex");
+                        Console.WriteLine("Ошибка: укажите host и port. Пример: chat-client 26.12.249.200 5000 Alex");
                         return;
                     }
 
@@ -46,14 +47,20 @@ namespace TcpTest
                     }
 
                     string name = args.Length >= 4 ? args[3] : "User";
-                    await ChatClient.RunAsync(host2, port, name);
+                    await ChatClient.Client(host2, port, name);
                     break;
 
+                case "chat-server":
+                    await ChatServer.Server();
+                    break;
             }
+
+
+
             static async Task Client(string host)
             {
                 using var client = new TcpClient();
-                await client.ConnectAsync("26.12.249.200", 5000); using NetworkStream stream = client.GetStream();
+                await client.ConnectAsync(host, 5000); using NetworkStream stream = client.GetStream();
                 using var reader = new StreamReader(stream, Encoding.UTF8);
                 using var writer = new StreamWriter(stream, new UTF8Encoding(false)) { AutoFlush = true };
 
@@ -69,7 +76,7 @@ namespace TcpTest
             }
             static async Task Server()
             {
-
+                await EchoServer.Server();
             }
         }
     }

@@ -9,7 +9,7 @@ namespace TcpTest
 {
     public static class ChatClient
     {
-        public static async Task RunAsync(string host, int port, string userName)
+        public static async Task Client(string host, int port, string userName)
         {
             using var cts = new CancellationTokenSource();
             Console.CancelKeyPress += (_, e) =>
@@ -24,7 +24,6 @@ namespace TcpTest
                 await client.ConnectAsync(host, port, cts.Token);
                 NetworkStream stream = client.GetStream();
 
-                // Отправляем имя первым кадром
                 await FrameIO.WriteFrameAsync(stream, userName, cts.Token);
                 Console.WriteLine($"Подключено к {host}:{port} как '{userName}'. Введите сообщение и нажмите Enter:");
 
@@ -38,7 +37,7 @@ namespace TcpTest
             }
             catch (OperationCanceledException)
             {
-                // Штатный выход по отмене
+
             }
             catch (Exception ex)
             {
