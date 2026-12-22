@@ -32,12 +32,10 @@ namespace TcpTest
             int headerRead = await ReadExactOrZeroAsync(stream, header, ct);
             if (headerRead == 0)
             {
-                // Соединение штатно закрыто между кадрами
                 return null;
             }
             if (headerRead < 4)
             {
-                // Обрыв посреди заголовка длины
                 throw new EndOfStreamException("Соединение закрыто до получения полного заголовка кадра.");
             }
 

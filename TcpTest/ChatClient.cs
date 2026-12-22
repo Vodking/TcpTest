@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Sockets;
-using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace TcpTest
@@ -25,7 +23,9 @@ namespace TcpTest
                 NetworkStream stream = client.GetStream();
 
                 await FrameIO.WriteFrameAsync(stream, userName, cts.Token);
-                Console.WriteLine($"Подключено к {host}:{port} как '{userName}'. Введите сообщение и нажмите Enter:");
+                Console.WriteLine($"Подключено к {host}:{port} как '{userName}'.");
+                Console.WriteLine("Команды: /list — список участников, /w Имя текст — личное сообщение.");
+                Console.WriteLine("Введите сообщение и нажмите Enter:");
 
                 Task receiveTask = ReceiveLoopAsync(stream, cts.Token);
                 Task sendTask = SendLoopAsync(stream, cts.Token);
@@ -37,7 +37,6 @@ namespace TcpTest
             }
             catch (OperationCanceledException)
             {
-
             }
             catch (Exception ex)
             {
